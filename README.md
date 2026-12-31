@@ -1,6 +1,24 @@
 # GPT-to-Docs
 
-Export a selected ChatGPT answer to Google Docs. This prototype contains a Chrome Manifest V3 extension and an optional local MCP server.
+**Take a ChatGPT answer from conversation to your writing workspace.**
+
+[![MIT](https://img.shields.io/badge/License-MIT-green)](LICENSE) [![Chrome MV3](https://img.shields.io/badge/Chrome-Manifest%20V3-4285F4)](chrome/manifest.json) [![MCP](https://img.shields.io/badge/MCP-stdio-7357C6)](server.py)
+
+A small open-source prototype for moving the answer you choose into an editable Google Doc. Use the Chrome extension for the browser workflow, or the optional MCP server to export explicitly supplied Markdown.
+
+## Preview: three ways to export
+
+![Extension buttons](docs/previews/extension-demo.png)
+
+*Local demo showing the real extension script on a sample answer; no live Google export was performed.*
+
+| Browser copy | Browser direct export | MCP tool |
+|---|---|---|
+| Select an answer → **Copy & open Google Docs** → paste | Select an answer → **Export to Google Docs** → authorize → new document | Call `export_answer(title, markdown)` → authorize → new document |
+| Formatted clipboard | Google Drive API | Google Drive API |
+| No custom OAuth setup | Chrome OAuth client required | Desktop OAuth client required |
+
+The extension is installed locally from the source. Direct export remains a prototype and requires your own Google OAuth credentials. Offline mocked tests are available; live OAuth and Google's document conversion still require verification.
 
 ## Project layout
 
